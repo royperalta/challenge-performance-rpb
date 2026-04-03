@@ -1,14 +1,16 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { Options } from 'k6/options';
 
-export let options = {
+export const options: Options = {
   scenarios: {
     tps_50: {
       executor: 'constant-arrival-rate',
       rate: 50,
       timeUnit: '1s',
       duration: '1m',
-      preAllocatedVUs: 50,
+      preAllocatedVUs: 100, // Aumentamos para tener margen
+      maxVUs: 200,          // Permitimos que k6 use más si el servidor es lento
     },
     tps_100: {
       executor: 'constant-arrival-rate',
@@ -16,10 +18,15 @@ export let options = {
       timeUnit: '1s',
       duration: '1m',
       startTime: '1m',
-      preAllocatedVUs: 100,
+      preAllocatedVUs: 200, // Aumentamos para cubrir los 100 TPS
+      maxVUs: 400,
     },
   },
 };
+
+interface LoginResponse {
+  token: string;
+}
 
 export default function () {
   const loginRes = http.post(
@@ -31,10 +38,29 @@ export default function () {
     { headers: { 'Content-Type': 'application/json' } }
   );
 
-  const token = JSON.parse(loginRes.body).token;
+  // Manejo de error si el login falla (ej: por rate limit o servidor caído)
+  if (loginRes.status !== 200) {
+    console.error(`Login failed with status ${loginRes.status}: ${loginRes.body}`);
+    return;
+  }
+
+  let token: string;
+  try {
+    const loginData = loginRes.json() as unknown as LoginResponse;
+    token = loginData.token;
+  } catch (e) {
+    console.error(`Failed to parse login JSON: ${loginRes.body}`);
+    return;
+  }
+
+  // En k6 puro, __VU e __ITER están disponibles globalmente.
+  // @ts-ignore
+  const vu = __VU;
+  // @ts-ignore
+  const iter = __ITER;
 
   const payload = JSON.stringify({
-    title: `product-${__VU}-${__ITER}`,
+    title: `product-${vu}-${iter}`,
     price: Math.random() * 100,
   });
 
@@ -55,3 +81,5 @@ export default function () {
 
   sleep(1);
 }
+
+

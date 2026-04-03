@@ -1,0 +1,24 @@
+{
+  "name": "challenge-performance-rpb",
+  "version": "1.0.0",
+  "description": "![k6](https://img.shields.io/badge/k6-7D64FF?style=for-the-badge&logo=k6&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Performance Testing](https://img.shields.io/badge/Testing-Performance-blue?style=for-the-badge)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/royperalta/challenge-performance-rpb.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/royperalta/challenge-performance-rpb/issues"
+  },
+  "homepage": "https://github.com/royperalta/challenge-performance-rpb#readme",
+  "devDependencies": {
+    "@types/k6": "^1.7.0"
+  }
+}

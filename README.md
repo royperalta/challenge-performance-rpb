@@ -11,7 +11,7 @@ El objetivo de este proyecto es simular una carga controlada de transacciones po
 
 ## 🛠️ Tecnologías
 - **[k6](https://k6.io/)**: Herramienta de pruebas de carga de código abierto.
-- **JavaScript (ES6)**: Lenguaje de scripting para las pruebas.
+- **TypeScript**: Mejorado con autocompletado y tipado estático (`@types/k6`).
 - **DummyJSON REST API**: API de destino para las simulaciones.
 
 ## 🧪 Escenarios de Prueba
@@ -26,6 +26,7 @@ La prueba de carga está diseñada para ejecutarse en dos fases secuenciales:
    - Objetivo: Evaluar el comportamiento bajo el doble de carga inicial.
 
 ## ✨ Características del Script
+- **Soporte Nativo TypeScript**: k6 v0.57+ ejecuta archivos `.ts` directamente.
 - **Autenticación Dinámica**: Obtención de token JWT por cada VU/iteración.
 - **Generación de Datos**: Creación de títulos de producto únicos utilizando variables internas de k6 (`__VU`, `__ITER`).
 - **Validaciones**: Verificación de códigos de estado HTTP (200/201).
@@ -35,7 +36,8 @@ La prueba de carga está diseñada para ejecutarse en dos fases secuenciales:
 ```text
 challenge-performance-rpb/
 ├── k6/
-│   └── script.js      # Script principal de pruebas (TPS 50/100)
+│   └── script.ts      # Script principal (TypeScript)
+├── package.json       # Dependencias de desarrollo (Tipos)
 └── README.md          # Documentación del proyecto
 ```
 
@@ -49,13 +51,15 @@ Clona el repositorio:
 ```bash
 git clone https://github.com/royperalta/challenge-performance-rpb.git
 cd challenge-performance-rpb
+npm install
 ```
 
 ### Ejecución
 Para iniciar las pruebas de rendimiento, ejecuta el siguiente comando:
 ```bash
-k6 run k6/script.js
+k6 run k6/script.ts
 ```
+
 
 ## 📊 Métricas Analizadas
 El script pone especial énfasis en:
