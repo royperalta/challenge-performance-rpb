@@ -42,7 +42,7 @@ challenge-performance-rpb/
 ## 🚀 Cómo Empezar
 
 ### Prerrequisitos
-- Tener instalado **k6**. [Guía de instalación](https://k6.io/docs/getting-started/installation/)
+- Tener instalado **k6**
 
 ### Instalación
 Clona el repositorio:
