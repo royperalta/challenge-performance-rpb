@@ -38,9 +38,9 @@ export default function () {
     { headers: { 'Content-Type': 'application/json' } }
   );
 
-  // Manejo de error si el login falla (ej: por rate limit o servidor caído)
+  // Manejo de error si el inicio de sesión falla (ej: por límite de peticiones o caída del servidor)
   if (loginRes.status !== 200) {
-    console.error(`Login failed with status ${loginRes.status}: ${loginRes.body}`);
+    console.error(`Inicio de sesión fallido con estado ${loginRes.status}: ${loginRes.body}`);
     return;
   }
 
@@ -49,7 +49,7 @@ export default function () {
     const loginData = loginRes.json() as unknown as LoginResponse;
     token = loginData.token;
   } catch (e) {
-    console.error(`Failed to parse login JSON: ${loginRes.body}`);
+    console.error(`Error al procesar el JSON de inicio de sesión: ${loginRes.body}`);
     return;
   }
 
@@ -60,7 +60,7 @@ export default function () {
   const iter = __ITER;
 
   const payload = JSON.stringify({
-    title: `product-${vu}-${iter}`,
+    title: `producto-${vu}-${iter}`,
     price: Math.random() * 100,
   });
 
@@ -76,10 +76,11 @@ export default function () {
   );
 
   check(res, {
-    'status is 200 or 201': (r) => r.status === 200 || r.status === 201,
+    'el estado es 200 o 201': (r) => r.status === 200 || r.status === 201,
   });
 
   sleep(1);
 }
+
 
 
